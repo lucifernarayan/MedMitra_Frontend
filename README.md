@@ -1,70 +1,154 @@
-# Getting Started with Create React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+#  MedMitra – AI-Powered Clinical Decision Support
 
-## Available Scripts
+MedMitra is an AI-driven clinical decision support system that analyzes user-reported symptoms and provides:
 
-In the project directory, you can run:
+* Probable medical conditions
+* Confidence scores
+* Suggested medications
+* Emergency detection (red flag alerts)
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🚀 Live Demo
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+https://med-mitra-frontend-pcs9.vercel.app/
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+##  How It Works
 
-### `npm run build`
+1. User inputs symptoms (text)
+2. Symptoms are converted into numerical features using **TF-IDF**
+3. A trained **Logistic Regression model** predicts probable diseases
+4. Top 3 conditions are returned with confidence scores
+5. Drug recommendations are fetched based on predicted condition
+6. Emergency keywords trigger immediate alerts
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+##  Tech Stack
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+* **Backend**: FastAPI
+* **ML Model**: Logistic Regression
+* **Vectorization**: TF-IDF
+* **Libraries**: NumPy, Pandas, Joblib
+* **Deployment**: (Add if deployed – e.g., Hugging Face / Render)
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+##  Project Structure
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```
+MedMitra/
+│── app.py
+│── tfidf_vectorizer.pkl
+│── disease_lr.pkl
+│── label_encoder_disease.pkl
+│── drug_scores.pkl
+│── requirements.txt
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+##  Features
 
-## Learn More
+* ✅ Symptom-based disease prediction
+* ✅ Confidence scoring for predictions
+* ✅ Drug recommendation system
+* ✅ Emergency red-flag detection
+* ✅ FastAPI-based REST API
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+##  Emergency Detection
 
-### Code Splitting
+The system flags critical symptoms such as:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+* Chest pain
+* Difficulty breathing
+* Stroke
+* Seizure
+* Paralysis
 
-### Analyzing the Bundle Size
+ Immediately advises medical attention
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+---
 
-### Making a Progressive Web App
+##  API Endpoints
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### `GET /`
 
-### Advanced Configuration
+Check API status
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+```
+Response:
+{
+  "message": "MedMitra API is running!"
+}
+```
 
-### Deployment
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### `POST /predict`
 
-### `npm run build` fails to minify
+#### Request:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```
+{
+  "symptoms": "fever, headache, nausea"
+}
+```
+
+#### Response:
+
+```
+{
+  "red_flag": false,
+  "conditions": [
+    {"name": "Condition A", "confidence": 82.5},
+    {"name": "Condition B", "confidence": 10.2},
+    {"name": "Condition C", "confidence": 7.3}
+  ],
+  "top_drugs": [
+    {"name": "Drug1", "acceptance": 90},
+    {"name": "Drug2", "acceptance": 85}
+  ]
+}
+```
+
+---
+
+
+
+##  My Contribution
+
+* Built and integrated ML-based prediction pipeline
+* Implemented FastAPI backend for real-time inference
+* Designed emergency red-flag detection logic
+* Integrated drug recommendation system
+
+---
+
+##  Disclaimer
+
+This project is for educational purposes only.
+It is NOT a substitute for professional medical advice.
+
+---
+
+##  Future Improvements
+
+* Add deep learning models
+* Improve dataset quality
+* Add user interface (frontend)
+* Integrate real-time medical APIs
+
+---
+
+## 📌 Author
+
+**Ujjwal**
+GitHub: https://github.com/lucifernarayan
+
+---
